@@ -1,0 +1,116 @@
+					Zadatak 1 — Strings
+
+docker exec -it redis-lab redis-cli
+
+AUTH studentlab
+
+SET user1:name "Josip"
+
+GET user1:name
+
+EXISTS user2:name
+
+GET user2:name
+
+SET cache:page:home "Ovo je HTML sadrzaj pocetne stranice." EX 20
+
+GET cache:page:home
+
+TTL cache:page:home
+
+GET cache:page:home
+
+EXISTS cache:page:home
+
+SET pageviews:article:123 0
+
+INCR pageviews:article:123
+
+INCR pageviews:article:123
+
+INCR pageviews:article:123
+
+GET pageviews:article:123
+
+DECR pageviews:article:123
+
+GET pageviews:article:123​
+
+					Zadatak 2 — Hashes
+
+HSET user:101 username "pperic" email "pero.peric@example.com" points 50 status "aktivan"
+
+HLEN user:101
+
+HGET user:101 email
+
+HGETALL user:101
+
+HINCRBY user:101 points 25
+
+HSET user:101 status "premium"
+
+HEXISTS user:101 status
+
+HSTRLEN user:101 username
+
+HMGET user:101 username email points status
+
+HGETALL user:101​
+
+					Zadatak 3 — Lists
+
+DEL user:101:activitylog
+LPUSH user:101:activitylog "Prijavio se na sustav."
+
+LPUSH user:101:activitylog "Pogledao proizvod ID 45."
+
+LPUSH user:101:activitylog "Odjavio se sa sustava."
+
+LPUSH user:101:activitylog "Ponovno se prijavio na sustav."
+
+LLEN user:101:activitylog
+
+LTRIM user:101:activitylog 0 2
+
+LRANGE user:101:activitylog 0 -1
+
+LRANGE user:101:activitylog 0 -1
+
+					Zadatak 4 — Sets
+
+DEL article:123:tags article:456:tags
+
+SADD article:123:tags nosql database redis
+
+SADD article:123:tags redis
+
+SMEMBERS article:123:tags
+
+SISMEMBER article:123:tags database
+
+SISMEMBER article:123:tags sql
+
+SCARD article:123:tags
+
+SADD article:456:tags redis caching performance
+
+SINTER article:123:tags article:456:tags​
+
+					Zadatak 5 — Sorted Sets
+
+DEL game:leaderboard
+
+ZADD game:leaderboard 1500 "Ana" 2200 "Pero" 1850 "Iva"
+
+ZCARD game:leaderboard
+
+ZINCRBY game:leaderboard 300 "Ana"
+
+ZADD game:leaderboard 2500 "Marko"
+
+ZREVRANGE game:leaderboard 0 2 WITHSCORES
+
+ZSCORE game:leaderboard "Iva"
+
+ZREVRANK game:leaderboard "Pero"
